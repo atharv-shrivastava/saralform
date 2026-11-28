@@ -1,0 +1,45 @@
+{
+  "manifest_version": 3,
+  "name": "FormSaathi — Autofill Assistant",
+  "short_name": "FormSaathi",
+  "version": "1.0.0",
+  "description": "Document-aware assistant for detecting eligible empty form fields and safely filling user-approved values.",
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "FormSaathi Autofill",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "http://localhost/*",
+    "http://127.0.0.1/*"
+  ],
+  "optional_host_permissions": [
+    "https://*/*"
+  ],
+  "externally_connectable": {
+    "matches": [
+      "http://localhost/*",
+      "http://127.0.0.1/*"
+    ]
+  }
+}

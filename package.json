@@ -1,0 +1,18 @@
+{
+  "name": "formsaathi",
+  "version": "1.0.0",
+  "private": true,
+  "description": "FormSaathi Workstream 3 (Browser Extension & Autofill) with shared frozen contracts",
+  "workspaces": [
+    "packages/contracts",
+    "apps/extension"
+  ],
+  "scripts": {
+    "build:contracts": "npm --workspace=@formsaathi/contracts run build",
+    "build:extension": "npm --workspace=@formsaathi/extension run build",
+    "package:extension": "npm --workspace=@formsaathi/extension run package",
+    "test": "npm --workspace=@formsaathi/contracts run typecheck && npm --workspace=@formsaathi/extension run test",
+    "lint": "npm --workspace=@formsaathi/extension run lint",
+    "typecheck": "npm --workspace=@formsaathi/contracts run typecheck && npm --workspace=@formsaathi/extension run typecheck"
+  }
+}
