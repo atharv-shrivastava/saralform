@@ -47,9 +47,9 @@ class DocumentExtraction(Base):
     language: Mapped[str | None] = mapped_column(String(32), nullable=True)
     suggested_category: Mapped[str | None] = mapped_column(String(40), nullable=True)
     status: Mapped[str] = mapped_column(String(32), nullable=False)
-    raw_text_ref: Mapped[str | None] = mapped_column(String(500), nullable=True)
+    raw_text_ref: Mapped[str | None] = mapped_column(Text, nullable=True)
     error_code: Mapped[str | None] = mapped_column(String(64), nullable=True)
-    error_message: Mapped[str | None] = mapped_column(String(500), nullable=True)
+    error_message: Mapped[str | None] = mapped_column(Text, nullable=True)
     extracted_at: Mapped[dt.datetime] = mapped_column(DateTime(timezone=True), default=utcnow, nullable=False)
 
     document: Mapped["Document"] = relationship(back_populates="extractions")
