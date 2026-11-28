@@ -8,8 +8,7 @@ email-validator>=2.1.0
 # Database & Migrations
 sqlalchemy>=2.0.35,<3.0.0
 alembic>=1.13.0,<2.0.0
-# Optional PostgreSQL driver (uncomment when using PostgreSQL server):
-# psycopg2-binary>=2.9.9
+psycopg2-binary>=2.9.9,<3.0.0
 
 # Authentication & Security
 bcrypt>=4.1.0
