@@ -1,6 +1,6 @@
 {
   "name": "@formsaathi/api-intelligence",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
   "main": "./dist/modules/intelligence/index.js",
@@ -14,7 +14,8 @@
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "lint": "eslint src/modules/intelligence"
+    "lint": "eslint src",
+    "start": "node dist/server.js"
   },
   "dependencies": {
     "@formsaathi/contracts": "*",

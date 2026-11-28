@@ -116,22 +116,38 @@ chrome.runtime.onMessage.addListener(
             return;
           }
 
-          const state = crypto.randomUUID();
-          await setPendingAuthState({ state, createdAt: Date.now() });
-          const authUrl = new URL('/extension-auth', config.webAppUrl);
-          authUrl.searchParams.set('extensionId', chrome.runtime.id);
-          authUrl.searchParams.set('state', state);
-          await chrome.tabs.create({ url: authUrl.toString() });
+          const extensionPage = new URL('/extension', config.webAppUrl);
+          await chrome.tabs.create({ url: extensionPage.toString() });
           sendResponse({ ok: true, mode: 'live', handoffOpened: true });
           return;
         }
 
-        case 'BG_COMPLETE_AUTH_TOKEN': {
-          const result = await handleVerifyAndStoreToken(
-            message.accessToken,
-            message.expiresAt
-          );
-          sendResponse(result);
+        case 'BG_EXCHANGE_HANDOFF_CODE': {
+          const config = await getConfig();
+          try {
+            const response = await fetch(config.apiBaseUrl + '/api/v1/auth/extension-exchange', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+              body: JSON.stringify({ handoffCode: message.handoffCode.trim() }),
+            });
+            const body = (await response.json().catch(() => ({}))) as {
+              data?: { access_token?: string };
+              error?: { code?: string; message?: string };
+              requestId?: string;
+            };
+            if (!response.ok || !body.data?.access_token) {
+              throw new FormSaathiApiError({
+                code: body.error?.code ?? (response.status === 401 ? 'UNAUTHENTICATED' : 'API_UNAVAILABLE'),
+                message: body.error?.message ?? 'Could not exchange the pairing code. Generate a new code and try again.',
+                requestId: body.requestId ?? 'req_pair_' + Date.now().toString(36),
+                status: response.status,
+              });
+            }
+            const result = await handleVerifyAndStoreToken(body.data.access_token);
+            sendResponse(result);
+          } catch (err) {
+            sendResponse({ ok: false, error: toErrorPayload(err) });
+          }
           return;
         }
 

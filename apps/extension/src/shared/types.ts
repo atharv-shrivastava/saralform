@@ -96,7 +96,7 @@ export type BackgroundRequest =
   | { type: 'BG_GET_STATE' }
   | { type: 'BG_SET_CONFIG'; patch: Partial<ExtensionConfig> }
   | { type: 'BG_START_AUTH_HANDOFF' }
-  | { type: 'BG_COMPLETE_AUTH_TOKEN'; accessToken: string; expiresAt?: string }
+  | { type: 'BG_EXCHANGE_HANDOFF_CODE'; handoffCode: string }
   | { type: 'BG_SIGN_OUT' }
   | { type: 'BG_MAP_FIELDS'; page: ScanResult['page']; fields: FormFieldCandidate[] }
   | {

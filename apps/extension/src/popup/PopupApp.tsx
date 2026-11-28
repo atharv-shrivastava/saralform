@@ -333,14 +333,14 @@ export const PopupApp: React.FC = () => {
     }
   };
 
-  const handleCompleteManualToken = async (e: React.FormEvent) => {
+  const handleExchangePairingCode = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!manualToken.trim()) return;
     setError(null);
     const res = await sendBg<
       | { ok: true; session: ExtensionSession }
       | { ok: false; error: PopupError }
-    >({ type: 'BG_COMPLETE_AUTH_TOKEN', accessToken: manualToken.trim() });
+    >({ type: 'BG_EXCHANGE_HANDOFF_CODE', handoffCode: manualToken.trim() });
 
     if (!res.ok) {
       setError(res.error);
@@ -605,23 +605,23 @@ export const PopupApp: React.FC = () => {
           >
             {config.apiMode === 'mock'
               ? 'Sign in with Mock Profile (Gate 3)'
-              : 'Sign in via FormSaathi Web App'}
+              : 'Open Saral Form to generate pairing code'}
           </button>
 
           {config.apiMode === 'live' && (
-            <form className="form-stack" onSubmit={handleCompleteManualToken}>
+            <form className="form-stack" onSubmit={handleExchangePairingCode}>
               <label className="input-label">
-                Or paste one-time web app session token
+                Paste the one-time pairing code generated in the web app
                 <input
                   className="text-input"
                   type="password"
-                  placeholder="Bearer session token from web app onboarding"
+                  placeholder="5-minute pairing code"
                   value={manualToken}
                   onChange={(e) => setManualToken(e.target.value)}
                 />
               </label>
               <button type="submit" className="btn btn-sm">
-                Verify session token
+                Exchange pairing code
               </button>
             </form>
           )}

@@ -6,7 +6,7 @@ import type {
 } from './types';
 
 export const DEFAULT_CONFIG: ExtensionConfig = {
-  apiBaseUrl: 'http://localhost:3000',
+  apiBaseUrl: 'http://localhost:8000',
   webAppUrl: 'http://localhost:5173',
   apiMode: 'live',
   onboardingAcknowledged: false,
