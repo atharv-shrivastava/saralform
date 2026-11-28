@@ -1,0 +1,47 @@
+name: Build and publish SaralForm browser extension
+
+on:
+  push:
+    branches:
+      - release/saralform-extension
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install workspace dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Build shared contracts
+        run: npm run build:contracts
+
+      - name: Build browser extension
+        run: npm run build:extension
+
+      - name: Package extension ZIP
+        run: node apps/extension/scripts/package-zip.mjs
+
+      - name: Verify release archive
+        run: test -s apps/extension/dist-zip/formsaathi-extension-v1.0.0.zip
+
+      - name: Publish public GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: saralform-extension-v1.0.0
+          name: SaralForm Browser Extension v1.0.0
+          draft: false
+          prerelease: false
+          files: apps/extension/dist-zip/formsaathi-extension-v1.0.0.zip
+          fail_on_unmatched_files: true
+          generate_release_notes: true
