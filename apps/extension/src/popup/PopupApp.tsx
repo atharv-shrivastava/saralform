@@ -376,6 +376,30 @@ export const PopupApp: React.FC = () => {
 
   const handleSaveSettings = async (e: React.FormEvent) => {
     e.preventDefault();
+    setError(null);
+
+    let apiOrigin: string;
+    try {
+      apiOrigin = new URL(apiInput).origin;
+    } catch {
+      setError({
+        code: 'API_UNAVAILABLE',
+        message: 'Enter a valid API URL, including https://.',
+      });
+      return;
+    }
+
+    const granted = await chrome.permissions.request({
+      origins: [`${apiOrigin}/*`],
+    });
+    if (!granted) {
+      setError({
+        code: 'API_UNAVAILABLE',
+        message: 'Permission to connect to the SaralForm API was not granted. Allow the API site in the browser prompt, then save again.',
+      });
+      return;
+    }
+
     const res = await sendBg<{ ok: boolean; config: ExtensionConfig }>({
       type: 'BG_SET_CONFIG',
       patch: {
@@ -418,7 +442,7 @@ export const PopupApp: React.FC = () => {
   if (loading || !config) {
     return (
       <main className="app">
-        <div className="card">Loading FormSaathi…</div>
+        <div className="card">Loading SaralForm…</div>
       </main>
     );
   }
@@ -427,7 +451,7 @@ export const PopupApp: React.FC = () => {
     <main className="app">
       <header className="header">
         <div>
-          <h1 className="brand-title">FormSaathi</h1>
+          <h1 className="brand-title">SaralForm</h1>
           <div className="brand-sub">
             {session
               ? `Signed in: ${session.user.displayName || session.user.email || session.user.id}`
@@ -459,9 +483,9 @@ export const PopupApp: React.FC = () => {
 
       {!config.onboardingAcknowledged && (
         <section className="notice notice-info" aria-label="Permissions and privacy">
-          <strong>Why FormSaathi asks for active-tab access:</strong>
+          <strong>Why SaralForm asks for active-tab access:</strong>
           <div>
-            When you open FormSaathi on a form, it reads only visible, empty,
+            When you open SaralForm on a form, it reads only visible, empty,
             supported field labels and sends them to your authenticated backend.
             Passwords, OTPs, radio buttons, checkboxes, and feedback boxes are
             excluded. Profile values are never stored in extension local storage,
@@ -551,7 +575,7 @@ export const PopupApp: React.FC = () => {
             </form>
           )}
           <div className="muted-tiny">
-            FormSaathi never asks for or stores Gemini API keys in the extension.
+            SaralForm never asks for or stores Gemini API keys in the extension.
           </div>
         </section>
       )}
@@ -593,7 +617,7 @@ export const PopupApp: React.FC = () => {
           <div>
             <strong>Sign in to inspect and fill this form</strong>
             <div className="muted-tiny" style={{ marginTop: 4 }}>
-              Uses short-lived session handoff from the FormSaathi web app
+              Uses short-lived session handoff from the SaralForm web app
               {config.apiMode === 'mock' ? ' (Mock API Mode active)' : ''}.
             </div>
           </div>
