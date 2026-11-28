@@ -36,11 +36,17 @@ class Settings(BaseSettings):
     INTELLIGENCE_RATE_LIMIT_PER_MIN: int = 40
 
     # AI & OCR server-side config (Workstream 2 consumes these; never exposed to client/extension)
-    OCR_ENGINE: str = "stub"
+    OCR_ENGINE: str = "tesseract"
     GEMINI_API_KEY: str = ""
     OPENAI_API_KEY: str = ""
     CONFIDENCE_READY_MIN: float = 0.90
     CONFIDENCE_REVIEW_MIN: float = 0.70
+
+    # Optional private bridge to the Node.js / TypeScript intelligence service.
+    INTELLIGENCE_SERVICE_URL: str = ""
+    INTELLIGENCE_INTERNAL_TOKEN: str = ""
+    INTELLIGENCE_SERVICE_TIMEOUT_SECONDS: float = 90.0
+    CORE_API_INTERNAL_URL: str = "http://127.0.0.1:8000"
 
     model_config = SettingsConfigDict(
         case_sensitive=True,
