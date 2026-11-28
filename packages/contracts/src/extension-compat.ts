@@ -7,8 +7,6 @@ import { FormFieldCandidateSchema } from "./form-mapping.js";
  * The canonical workstream contracts remain the source of truth; these names
  * preserve the extension's API vocabulary without duplicating field definitions.
  */
-export const API_BASE_PATH = "/api/v1" as const;
-
 export const ENDPOINTS = {
   ME: "/api/v1/me",
   PROFILE: "/api/v1/profile",

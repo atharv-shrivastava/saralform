@@ -65,7 +65,10 @@ def normalize_date_value(raw: str) -> Optional[str]:
 
 
 def match_canonical_key(label: str) -> Optional[str]:
-    normalized = re.sub(r"[^a-z0-9\s/]+", " ", label.lower())
+    # Normalize possessives before punctuation so "Father's Name" matches the
+    # canonical alias "father name" instead of falling through to the generic "name".
+    normalized = re.sub(r"['’]s\b", "", label.lower())
+    normalized = re.sub(r"[^a-z0-9\s/]+", " ", normalized)
     normalized = re.sub(r"\s+", " ", normalized).strip()
     if not normalized:
         return None
