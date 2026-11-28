@@ -1,0 +1,22 @@
+{
+  "name": "saralform",
+  "version": "1.0.0",
+  "description": "SaralForm - AI-Powered Smart Application & Document Assistant",
+  "private": true,
+  "scripts": {
+    "dev": "npm --prefix frontend run dev",
+    "build": "npm --prefix frontend run build",
+    "preview": "npm --prefix frontend run preview",
+    "install:all": "npm --prefix frontend install"
+  },
+  "keywords": [
+    "saralform",
+    "document-vault",
+    "ocr",
+    "ai-forms",
+    "fastapi",
+    "react"
+  ],
+  "author": "SaralForm Team",
+  "license": "MIT"
+}
