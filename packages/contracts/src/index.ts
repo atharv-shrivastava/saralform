@@ -4,3 +4,5 @@ export * from "./api-envelope.js";
 export * from "./form-mapping.js";
 export * from "./extraction.js";
 export * from "./interfaces.js";
+
+export * from "./extension-compat.js";
