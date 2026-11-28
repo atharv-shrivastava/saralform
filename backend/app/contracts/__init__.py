@@ -2,7 +2,9 @@ import json
 from pathlib import Path
 from typing import Dict, List, Literal, Tuple
 
-_SPEC_PATH = Path(__file__).resolve().parents[3] / "packages" / "contracts" / "spec.json"
+_SPEC_PATH = Path(__file__).with_name("spec.json")
+if not _SPEC_PATH.is_file():
+    _SPEC_PATH = Path(__file__).resolve().parents[3] / "packages" / "contracts" / "spec.json"
 
 with _SPEC_PATH.open("r", encoding="utf-8") as fh:
     CONTRACT_SPEC = json.load(fh)
