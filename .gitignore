@@ -1,28 +1,42 @@
-# Dependencies
+# Dependencies and generated output
 node_modules/
+**/node_modules/
+dist/
+**/dist/
+build/
+**/build/
+coverage/
+**/coverage/
+apps/extension/.output/
+apps/extension/dist-zip/
+
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+!.env.*.example
+**/.env
+**/.env.*
+!**/.env.example
+!**/.env.*.example
+*.pem
+*.key
+
+# Python
 __pycache__/
 *.py[cod]
 *$py.class
-*.env
-.env
 .venv/
-env/
 venv/
 ENV/
-build/
-dist/
-*.egg-info/
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
 .coverage
 htmlcov/
+*.egg-info/
 
-# Logs
-*.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-
-# Uploads, Databases & User data
+# Local data and uploads
 backend/uploads/
 uploads/
 storage/
@@ -30,7 +44,13 @@ storage/
 *.sqlite
 *.sqlite3
 
-# IDE & OS
+# Logs and temporary files
+*.log
+npm-debug.log*
+yarn-error.log*
+*.tmp
+
+# IDE / OS
 .vscode/
 .idea/
 .DS_Store

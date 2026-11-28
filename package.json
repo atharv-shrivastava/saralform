@@ -1,18 +1,31 @@
 {
-  "name": "formsaathi",
-  "version": "1.0.0",
+  "name": "saralform",
+  "version": "1.1.0",
   "private": true,
-  "description": "FormSaathi Part 2 of 3: Document Intelligence & AI Mapping (Workstream 2 + frozen contracts)",
+  "description": "Saral Form: core platform, document intelligence and browser autofill",
   "workspaces": [
     "packages/contracts",
     "services/intelligence",
-    "apps/api"
+    "apps/api",
+    "apps/extension",
+    "frontend"
   ],
   "scripts": {
-    "typecheck": "npm run build --workspace=@formsaathi/contracts && npm run build --workspace=@formsaathi/intelligence && npm run typecheck --workspace=@formsaathi/contracts && npm run typecheck --workspace=@formsaathi/intelligence && npm run typecheck --workspace=@formsaathi/api-intelligence",
-    "lint": "npm run lint --workspace=@formsaathi/contracts && npm run lint --workspace=@formsaathi/intelligence && npm run lint --workspace=@formsaathi/api-intelligence",
-    "test": "vitest run",
-    "build": "npm run build --workspace=@formsaathi/contracts && npm run build --workspace=@formsaathi/intelligence && npm run build --workspace=@formsaathi/api-intelligence"
+    "build:contracts": "npm run build --workspace=@formsaathi/contracts",
+    "build:intelligence": "npm run build --workspace=@formsaathi/intelligence",
+    "build:api": "npm run build --workspace=@formsaathi/api-intelligence",
+    "build:extension": "npm run build --workspace=@formsaathi/extension",
+    "build:web": "npm run build --workspace=saralform-frontend",
+    "build": "npm run build:contracts && npm run build:intelligence && npm run build:api && npm run build:extension && npm run build:web",
+    "typecheck": "npm run typecheck --workspace=@formsaathi/contracts && npm run typecheck --workspace=@formsaathi/intelligence && npm run typecheck --workspace=@formsaathi/api-intelligence && npm run typecheck --workspace=@formsaathi/extension && npm run build:web",
+    "lint": "npm run lint --workspace=@formsaathi/contracts && npm run lint --workspace=@formsaathi/intelligence && npm run lint --workspace=@formsaathi/api-intelligence && npm run lint --workspace=@formsaathi/extension",
+    "test:node": "vitest run",
+    "test:extension": "npm run test --workspace=@formsaathi/extension",
+    "test": "npm run test:node && npm run test:extension",
+    "test:python": "cd backend && python -m pytest -q",
+    "dev:web": "npm --prefix frontend run dev",
+    "dev:backend": "cd backend && python -m uvicorn app.main:app --reload --port 8000",
+    "start:intelligence": "npm run start --workspace=@formsaathi/api-intelligence"
   },
   "devDependencies": {
     "@types/express": "^5.0.0",
