@@ -98,28 +98,39 @@ export function ExtensionPage() {
               Installation &amp; Packaged Build Output
             </CardTitle>
             <CardDescription className="text-xs">
-              Chrome and Edge Manifest V3 unpacked / release package instructions (Workstream 3).
+              Download the packaged Chrome / Edge Manifest V3 extension and connect it to this account.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-3 text-xs text-slate-600 leading-relaxed">
+            <a
+              href="https://github.com/atharv-shrivastava/saralform/releases/download/saralform-extension-v1.0.0/formsaathi-extension-v1.0.0.zip"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center rounded-lg bg-primary px-4 py-2.5 text-xs font-semibold text-white hover:opacity-90"
+            >
+              Download SaralForm extension (.zip)
+            </a>
             <ol className="list-decimal list-inside space-y-1.5">
-              <li>
-                Build Workstream 3 extension package from <code>apps/extension/</code> (packaged output path:{" "}
-                <code>apps/extension/.output/chrome-mv3</code> and release archive{" "}
-                <code>apps/extension/.output/chrome-mv3-prod.zip</code>).
-              </li>
+              <li>Extract the downloaded ZIP to a folder on your computer.</li>
               <li>
                 Open <code>chrome://extensions</code> (or <code>edge://extensions</code>) and enable{" "}
                 <strong>Developer mode</strong>.
               </li>
               <li>
-                Click <strong>Load unpacked</strong> and select the built extension output directory.
+                Click <strong>Load unpacked</strong> and select the extracted folder containing <code>manifest.json</code>.
               </li>
               <li>
-                Open the FormSaathi extension popup, paste your one-time pairing code, and click{" "}
-                <strong>Scan current page</strong> on any supported form.
+                Open the extension's <strong>Settings</strong>. The API and web-app URLs are prefilled for SaralForm.
+                Save once and allow the browser's API access permission prompt.
+              </li>
+              <li>
+                Use <strong>Sign in to SaralForm</strong>, generate a five-minute pairing code on the web app,
+                paste it into the extension, then scan a supported form.
               </li>
             </ol>
+            <p className="text-xs text-slate-500">
+              API: <code>https://saralform-api.vercel.app</code> · Web: <code>https://saralform-web.vercel.app</code>
+            </p>
           </CardContent>
         </Card>
       </div>
