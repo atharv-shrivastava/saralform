@@ -6,8 +6,8 @@ import type {
 } from './types';
 
 export const DEFAULT_CONFIG: ExtensionConfig = {
-  apiBaseUrl: 'http://localhost:8000',
-  webAppUrl: 'http://localhost:5173',
+  apiBaseUrl: 'https://saralform-api.vercel.app',
+  webAppUrl: 'https://saralform-web.vercel.app',
   apiMode: 'live',
   onboardingAcknowledged: false,
 };
