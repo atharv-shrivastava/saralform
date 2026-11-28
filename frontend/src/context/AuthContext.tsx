@@ -52,23 +52,48 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   useEffect(() => {
+    let cancelled = false;
+
     const initAuth = async () => {
       const savedToken = localStorage.getItem("saralform_token");
-      const savedUser = localStorage.getItem("saralform_user");
 
-      if (savedToken && savedUser) {
-        try {
-          setToken(savedToken);
-          setUser(JSON.parse(savedUser));
-          await refreshUser();
-        } catch {
-          clearSession();
+      // Never mount protected dashboard routes from cached user data alone.
+      // Verify the saved token first so an expired JWT cannot trigger a burst
+      // of unauthenticated /me, /documents, and /applications requests.
+      if (!savedToken) {
+        localStorage.removeItem("saralform_user");
+        if (!cancelled) {
+          setToken(null);
+          setUser(null);
+          setIsLoading(false);
         }
+        return;
       }
-      setIsLoading(false);
+
+      try {
+        const response = await apiClient.get("/auth/me");
+        const verifiedUser = unwrapData<User>(response.data);
+
+        if (cancelled) return;
+        setToken(savedToken);
+        setUser(verifiedUser);
+        localStorage.setItem("saralform_user", JSON.stringify(verifiedUser));
+      } catch {
+        localStorage.removeItem("saralform_token");
+        localStorage.removeItem("saralform_user");
+        if (!cancelled) {
+          setToken(null);
+          setUser(null);
+        }
+      } finally {
+        if (!cancelled) setIsLoading(false);
+      }
     };
 
-    initAuth();
+    void initAuth();
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   const login = (newToken: string, newUser: User) => {
