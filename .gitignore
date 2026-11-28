@@ -22,10 +22,13 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 
-# Uploads & User data
+# Uploads, Databases & User data
 backend/uploads/
 uploads/
 storage/
+*.db
+*.sqlite
+*.sqlite3
 
 # IDE & OS
 .vscode/

@@ -10,6 +10,8 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(__file__)))
 
 from app.core.config import settings
 from app.database.base import Base
+import app.models  # noqa: F401 - register all SQLAlchemy models for migrations
+import app.models  # noqa: F401 - register all ORM tables for autogenerate
 
 config = context.config
 if config.config_file_name is not None:

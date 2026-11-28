@@ -1,22 +1,28 @@
 {
   "name": "saralform",
   "version": "1.0.0",
-  "description": "SaralForm - AI-Powered Smart Application & Document Assistant",
+  "description": "SaralForm / FormSaathi - Document-aware assistant for preparing and filling online forms",
   "private": true,
+  "workspaces": [
+    "frontend",
+    "packages/*"
+  ],
   "scripts": {
     "dev": "npm --prefix frontend run dev",
-    "build": "npm --prefix frontend run build",
+    "build:contracts": "node frontend/node_modules/typescript/bin/tsc -p packages/contracts/tsconfig.json",
+    "test:contracts": "node --test packages/contracts/test/contracts.test.mjs",
+    "typecheck:web": "npm --prefix frontend run build",
+    "build": "npm run build:contracts && npm --prefix frontend run build",
     "preview": "npm --prefix frontend run preview",
     "install:all": "npm --prefix frontend install"
   },
   "keywords": [
+    "formsaathi",
     "saralform",
     "document-vault",
-    "ocr",
-    "ai-forms",
     "fastapi",
     "react"
   ],
-  "author": "SaralForm Team",
+  "author": "FormSaathi / SaralForm Team",
   "license": "MIT"
 }

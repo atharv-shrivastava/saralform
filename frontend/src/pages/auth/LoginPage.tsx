@@ -3,11 +3,12 @@ import { Link, useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
-import { FileText, Eye, EyeOff, Lock, Mail, ArrowRight, AlertCircle } from "lucide-react";
+import { FileText, Eye, EyeOff, ArrowRight, AlertCircle, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useAuth } from "@/hooks/useAuth";
-import apiClient from "@/lib/api";
+import apiClient, { extractApiError, unwrapData } from "@/lib/api";
+import type { AuthResponse } from "@/types";
 
 const loginSchema = z.object({
   email: z.string().email("Please enter a valid email address"),
@@ -36,25 +37,15 @@ export function LoginPage() {
     setErrorMessage(null);
     try {
       const response = await apiClient.post("/auth/login", {
-        username: data.email, // OAuth2 standard field
+        email: data.email,
         password: data.password,
       });
-      const { access_token, user } = response.data;
-      login(access_token, user);
+      const authData = unwrapData<AuthResponse>(response.data);
+      login(authData.access_token, authData.user);
       navigate("/dashboard");
-    } catch (err: any) {
-      console.warn("Backend auth unavailable, using development session adapter");
-      // Seamless development fallback if backend is not started yet
-      const mockUser = {
-        id: "usr_mock_1",
-        email: data.email,
-        full_name: data.email.split("@")[0],
-        is_active: true,
-        is_verified: true,
-        created_at: new Date().toISOString(),
-      };
-      login("mock_jwt_token_for_testing", mockUser);
-      navigate("/dashboard");
+    } catch (err) {
+      const parsed = extractApiError(err, "Authentication failed. Please check your credentials.");
+      setErrorMessage(parsed.message);
     } finally {
       setIsLoading(false);
     }
@@ -92,15 +83,13 @@ export function LoginPage() {
           )}
 
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-            <div>
-              <Input
-                label="Email address"
-                type="email"
-                placeholder="name@example.com"
-                error={errors.email?.message}
-                {...register("email")}
-              />
-            </div>
+            <Input
+              label="Email address"
+              type="email"
+              placeholder="name@example.com"
+              error={errors.email?.message}
+              {...register("email")}
+            />
 
             <div>
               <div className="flex items-center justify-between mb-1">
@@ -134,10 +123,18 @@ export function LoginPage() {
             </Button>
           </form>
 
-          <div className="mt-6 pt-6 border-t border-slate-100 text-center">
-            <span className="text-xs text-slate-400">
-              Protected by encrypted JWT authentication & user isolation.
-            </span>
+          <div className="mt-6 pt-5 border-t border-slate-100 text-center space-y-2">
+            <div className="flex items-center justify-center gap-1.5 text-xs text-slate-500">
+              <ShieldCheck className="w-4 h-4 text-emerald-600" />
+              User-isolated private vault & session controls
+            </div>
+            <p className="text-[11px] text-slate-400">
+              Review our{" "}
+              <a href="/#security" className="underline hover:text-primary">
+                privacy & retention baseline
+              </a>
+              . Never auto-submits forms.
+            </p>
           </div>
         </div>
       </div>

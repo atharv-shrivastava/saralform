@@ -7,7 +7,8 @@ import { FileText, Eye, EyeOff, ShieldCheck, ArrowRight, AlertCircle } from "luc
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useAuth } from "@/hooks/useAuth";
-import apiClient from "@/lib/api";
+import apiClient, { extractApiError, unwrapData } from "@/lib/api";
+import type { AuthResponse } from "@/types";
 
 const registerSchema = z.object({
   full_name: z.string().min(2, "Full name must be at least 2 characters"),
@@ -44,25 +45,15 @@ export function RegisterPage() {
       const response = await apiClient.post("/auth/register", {
         full_name: data.full_name,
         email: data.email,
-        phone_number: data.phone_number || "",
+        phone_number: data.phone_number || null,
         password: data.password,
       });
-      const { access_token, user } = response.data;
-      login(access_token, user);
+      const authData = unwrapData<AuthResponse>(response.data);
+      login(authData.access_token, authData.user);
       navigate("/dashboard");
-    } catch (err: any) {
-      console.warn("Backend auth unavailable, creating development session");
-      const mockUser = {
-        id: "usr_" + Math.random().toString(36).substring(2, 9),
-        email: data.email,
-        full_name: data.full_name,
-        phone_number: data.phone_number,
-        is_active: true,
-        is_verified: true,
-        created_at: new Date().toISOString(),
-      };
-      login("mock_jwt_token_for_testing", mockUser);
-      navigate("/dashboard");
+    } catch (err) {
+      const parsed = extractApiError(err, "Registration failed. Please try again.");
+      setErrorMessage(parsed.message);
     } finally {
       setIsLoading(false);
     }
@@ -153,9 +144,17 @@ export function RegisterPage() {
             </Button>
           </form>
 
-          <div className="mt-6 pt-6 border-t border-slate-100 flex items-center justify-center gap-2 text-xs text-slate-500">
-            <ShieldCheck className="w-4 h-4 text-emerald-600" />
-            Data is strictly isolated and never shared publicly.
+          <div className="mt-6 pt-6 border-t border-slate-100 text-center space-y-2">
+            <div className="flex items-center justify-center gap-2 text-xs text-slate-500">
+              <ShieldCheck className="w-4 h-4 text-emerald-600" />
+              Data is strictly isolated and never shared publicly.
+            </div>
+            <p className="text-[11px] text-slate-400">
+              By signing up, you control what is extracted, promoted, or deleted.{" "}
+              <a href="/#security" className="underline hover:text-primary">
+                Privacy overview
+              </a>
+            </p>
           </div>
         </div>
       </div>

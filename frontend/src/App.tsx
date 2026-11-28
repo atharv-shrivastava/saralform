@@ -7,6 +7,13 @@ import { RegisterPage } from "@/pages/auth/RegisterPage";
 import { ForgotPasswordPage } from "@/pages/auth/ForgotPasswordPage";
 import { DashboardLayout } from "@/components/layout/DashboardLayout";
 import { DashboardHome } from "@/pages/dashboard/DashboardHome";
+import { ProfilePage } from "@/pages/dashboard/ProfilePage";
+import { VaultPage } from "@/pages/dashboard/VaultPage";
+import { DocumentReviewPage } from "@/pages/dashboard/DocumentReviewPage";
+import { ConflictsPage } from "@/pages/dashboard/ConflictsPage";
+import { ApplicationsPage } from "@/pages/dashboard/ApplicationsPage";
+import { ExtensionPage } from "@/pages/dashboard/ExtensionPage";
+import { PrivacyPage } from "@/pages/dashboard/PrivacyPage";
 
 export function App() {
   return (
@@ -19,17 +26,23 @@ export function App() {
           <Route path="/register" element={<RegisterPage />} />
           <Route path="/forgot-password" element={<ForgotPasswordPage />} />
 
-          {/* Protected Dashboard Routes */}
+          {/* Protected Core Platform Routes */}
           <Route element={<DashboardLayout />}>
             <Route path="/dashboard" element={<DashboardHome />} />
-            <Route path="/vault" element={<DashboardHome />} />
-            <Route path="/intelligence" element={<DashboardHome />} />
-            <Route path="/applications" element={<DashboardHome />} />
-            <Route path="/ai-chat" element={<DashboardHome />} />
-            <Route path="/settings" element={<DashboardHome />} />
+            <Route path="/profile" element={<ProfilePage />} />
+            <Route path="/vault" element={<VaultPage />} />
+            <Route path="/vault/:documentId" element={<DocumentReviewPage />} />
+            <Route path="/review" element={<DocumentReviewPage />} />
+            <Route path="/conflicts" element={<ConflictsPage />} />
+            <Route path="/applications" element={<ApplicationsPage />} />
+            <Route path="/extension" element={<ExtensionPage />} />
+            <Route path="/privacy" element={<PrivacyPage />} />
+
+            {/* Backward-compatible aliases */}
+            <Route path="/intelligence" element={<Navigate to="/review" replace />} />
+            <Route path="/settings" element={<Navigate to="/privacy" replace />} />
           </Route>
 
-          {/* Catch-all redirect */}
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </Router>

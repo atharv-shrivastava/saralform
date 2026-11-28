@@ -3,9 +3,10 @@ import { Link } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
-import { FileText, ArrowLeft, Mail, CheckCircle2 } from "lucide-react";
+import { FileText, ArrowLeft, CheckCircle2, AlertCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import apiClient, { extractApiError } from "@/lib/api";
 
 const forgotSchema = z.object({
   email: z.string().email("Please enter a valid email address"),
@@ -16,6 +17,7 @@ type ForgotFormValues = z.infer<typeof forgotSchema>;
 export function ForgotPasswordPage() {
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   const {
     register,
@@ -27,11 +29,15 @@ export function ForgotPasswordPage() {
 
   const onSubmit = async (data: ForgotFormValues) => {
     setIsLoading(true);
-    // Simulate reset link dispatch
-    setTimeout(() => {
-      setIsLoading(false);
+    setErrorMsg(null);
+    try {
+      await apiClient.post("/auth/forgot-password", { email: data.email });
       setIsSubmitted(true);
-    }, 700);
+    } catch (err) {
+      setErrorMsg(extractApiError(err, "Unable to process recovery request.").message);
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (
@@ -55,14 +61,21 @@ export function ForgotPasswordPage() {
 
       <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md px-4">
         <div className="bg-white py-8 px-6 sm:px-10 shadow-card rounded-2xl border border-slate-200">
+          {errorMsg && (
+            <div className="mb-4 p-3 rounded-xl bg-red-50 border border-red-200 flex items-start gap-2.5 text-xs text-red-700">
+              <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-red-500" />
+              <span>{errorMsg}</span>
+            </div>
+          )}
+
           {isSubmitted ? (
             <div className="text-center space-y-4 py-4">
               <div className="w-12 h-12 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto">
                 <CheckCircle2 className="w-7 h-7" />
               </div>
-              <h3 className="text-lg font-semibold text-slate-900">Recovery link sent</h3>
+              <h3 className="text-lg font-semibold text-slate-900">Recovery instructions sent</h3>
               <p className="text-sm text-slate-500 leading-relaxed">
-                If an account exists with that email address, you will receive password reset instructions shortly.
+                If an account exists with that email address, recovery instructions have been dispatched.
               </p>
               <Link to="/login" className="inline-block mt-4">
                 <Button variant="outline" size="sm">

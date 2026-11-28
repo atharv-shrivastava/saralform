@@ -1,14 +1,15 @@
 import React, { createContext, useContext, useState, useEffect } from "react";
-import { User, AuthResponse } from "@/types";
-import apiClient from "@/lib/api";
+import { User } from "@/types";
+import apiClient, { unwrapData } from "@/lib/api";
 
 interface AuthContextType {
   user: User | null;
   token: string | null;
   isLoading: boolean;
   login: (token: string, user: User) => void;
-  logout: () => void;
+  logout: () => Promise<void>;
   updateUser: (user: Partial<User>) => void;
+  refreshUser: () => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -18,20 +19,56 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [token, setToken] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(true);
 
-  useEffect(() => {
-    const savedToken = localStorage.getItem("saralform_token");
-    const savedUser = localStorage.getItem("saralform_user");
+  const clearSession = () => {
+    localStorage.removeItem("saralform_token");
+    localStorage.removeItem("saralform_user");
+    setToken(null);
+    setUser(null);
+  };
 
-    if (savedToken && savedUser) {
-      try {
-        setToken(savedToken);
-        setUser(JSON.parse(savedUser));
-      } catch (e) {
-        localStorage.removeItem("saralform_token");
-        localStorage.removeItem("saralform_user");
+  const logout = async () => {
+    try {
+      if (localStorage.getItem("saralform_token")) {
+        await apiClient.post("/auth/logout");
+      }
+    } catch {
+      // Clear local session even if token already expired
+    } finally {
+      clearSession();
+    }
+  };
+
+  const refreshUser = async () => {
+    try {
+      const response = await apiClient.get("/auth/me");
+      const userData = unwrapData<User>(response.data);
+      setUser(userData);
+      localStorage.setItem("saralform_user", JSON.stringify(userData));
+    } catch (err: any) {
+      if (err.response?.status === 401) {
+        clearSession();
       }
     }
-    setIsLoading(false);
+  };
+
+  useEffect(() => {
+    const initAuth = async () => {
+      const savedToken = localStorage.getItem("saralform_token");
+      const savedUser = localStorage.getItem("saralform_user");
+
+      if (savedToken && savedUser) {
+        try {
+          setToken(savedToken);
+          setUser(JSON.parse(savedUser));
+          await refreshUser();
+        } catch {
+          clearSession();
+        }
+      }
+      setIsLoading(false);
+    };
+
+    initAuth();
   }, []);
 
   const login = (newToken: string, newUser: User) => {
@@ -39,13 +76,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     localStorage.setItem("saralform_user", JSON.stringify(newUser));
     setToken(newToken);
     setUser(newUser);
-  };
-
-  const logout = () => {
-    localStorage.removeItem("saralform_token");
-    localStorage.removeItem("saralform_user");
-    setToken(null);
-    setUser(null);
   };
 
   const updateUser = (updatedFields: Partial<User>) => {
@@ -56,7 +86,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   return (
-    <AuthContext.Provider value={{ user, token, isLoading, login, logout, updateUser }}>
+    <AuthContext.Provider value={{ user, token, isLoading, login, logout, updateUser, refreshUser }}>
       {children}
     </AuthContext.Provider>
   );
