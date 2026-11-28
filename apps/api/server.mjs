@@ -1,4 +1,3 @@
-import "dotenv/config";
 import express from "express";
 import { AsyncLocalStorage } from "node:async_hooks";
 import { createIntelligenceModule } from "@formsaathi/api-intelligence/intelligence";
