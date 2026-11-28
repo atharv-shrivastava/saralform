@@ -6,3 +6,6 @@ export * from "./extraction.js";
 export * from "./interfaces.js";
 
 export * from "./extension-compat.js";
+
+export * from "./core-platform.js";
+export * from "./canonical-catalog.js";

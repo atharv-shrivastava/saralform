@@ -17,7 +17,7 @@ import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import apiClient, { extractApiError, unwrapData } from "@/lib/api";
 import type {
-  CanonicalFieldDefinition,
+  CanonicalFieldCatalogItem,
   CanonicalFieldKey,
   DerivedSuggestion,
   ProfileFieldItem,
@@ -94,7 +94,7 @@ export function ProfilePage() {
   }, [profile]);
 
   const groupedCatalog = useMemo(() => {
-    const groups: Record<string, CanonicalFieldDefinition[]> = {};
+    const groups: Record<string, CanonicalFieldCatalogItem[]> = {};
     for (const def of profile?.canonicalCatalog || []) {
       if (def.defaultScope !== "GENERAL_PROFILE") continue;
       if (!groups[def.group]) groups[def.group] = [];

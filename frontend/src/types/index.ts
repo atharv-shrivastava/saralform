@@ -1,6 +1,6 @@
 export type {
   ApplicationStatus,
-  CanonicalFieldDefinition,
+  CanonicalFieldCatalogItem,
   CanonicalFieldGroup,
   CanonicalFieldKey,
   ConflictResolutionAction,
@@ -19,7 +19,7 @@ export type {
 
 import type {
   ApplicationStatus,
-  CanonicalFieldDefinition,
+  CanonicalFieldCatalogItem,
   CanonicalFieldKey,
   ConflictResolutionAction,
   ConflictStatus,
@@ -148,7 +148,7 @@ export interface ProfilePayload {
     totalGeneralFields: number;
   };
   fields: ProfileFieldItem[];
-  canonicalCatalog: CanonicalFieldDefinition[];
+  canonicalCatalog: CanonicalFieldCatalogItem[];
   derivedSuggestions: DerivedSuggestion[];
   documentSpecificFacts: DocumentSpecificFactItem[];
   openConflictsCount: number;
