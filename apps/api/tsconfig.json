@@ -4,5 +4,7 @@
     "rootDir": "src",
     "outDir": "dist"
   },
-  "include": ["src/modules/intelligence/**/*.ts"]
+  "include": [
+    "src/**/*.ts"
+  ]
 }
