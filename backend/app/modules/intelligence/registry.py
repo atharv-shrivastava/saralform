@@ -1,5 +1,6 @@
 from typing import Callable, Optional
 from sqlalchemy.orm import Session
+from app.core.config import settings
 from app.modules.intelligence.contracts import (
     IntelligenceService,
     ProfileReader,

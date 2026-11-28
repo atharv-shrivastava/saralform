@@ -43,7 +43,9 @@ export const DOCUMENT_FIELD_REVIEW_STATUSES = [
   "PENDING_REVIEW",
   "APPROVED",
   "REJECTED",
-  "CORRECTED"
+  "CORRECTED",
+  "DOCUMENT_ONLY",
+  "EDITED"
 ] as const;
 
 export const DocumentFieldReviewStatusSchema = z.enum(DOCUMENT_FIELD_REVIEW_STATUSES);
@@ -56,7 +58,8 @@ export type FieldScope = z.infer<typeof FieldScopeSchema>;
 export const SOURCE_TYPES = [
   "USER_ENTERED",
   "DOCUMENT_PROMOTED",
-  "DOCUMENT_EXTRACTED"
+  "DOCUMENT_EXTRACTED",
+  "DERIVED"
 ] as const;
 
 export const SourceTypeSchema = z.enum(SOURCE_TYPES);
@@ -74,7 +77,8 @@ export const MAPPING_REASON_CODES = [
   "INVALID_FORMAT",
   "OPTION_NOT_MATCHED",
   "PAGE_CONTEXT_UNSUPPORTED",
-  "API_UNAVAILABLE"
+  "API_UNAVAILABLE",
+  "VALIDATION_ERROR"
 ] as const;
 
 export const MappingReasonCodeSchema = z.enum(MAPPING_REASON_CODES);
@@ -100,7 +104,8 @@ export const ERROR_CODES = [
   "RATE_LIMITED",
   "NOT_FOUND",
   "CONFLICT",
-  "PROCESSING_TIMEOUT"
+  "PROCESSING_TIMEOUT",
+  "INTERNAL_ERROR"
 ] as const;
 
 export const ErrorCodeSchema = z.enum(ERROR_CODES);

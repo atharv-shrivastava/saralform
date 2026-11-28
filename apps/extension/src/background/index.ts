@@ -2,13 +2,11 @@ import { FormSaathiApiError, fetchMe, postSafeAuditEvent, requestFormMap } from 
 import { mockGetMe, mockMapFormFields, type MockApiError } from '../shared/mockApi';
 import {
   clearSession,
-  consumePendingAuthState,
   getConfig,
   getMockScenario,
   getSession,
   setConfig,
   setMockScenario,
-  setPendingAuthState,
   setSession,
 } from '../shared/storage';
 import type { BackgroundRequest, ExtensionSession } from '../shared/types';
@@ -261,50 +259,6 @@ chrome.runtime.onMessage.addListener(
           return;
         }
       }
-    })();
-
-    return true;
-  }
-);
-
-chrome.runtime.onMessageExternal.addListener(
-  (message: unknown, sender, sendResponse: (response: unknown) => void) => {
-    void (async () => {
-      if (!message || typeof message !== 'object') {
-        sendResponse({ ok: false, error: 'INVALID_MESSAGE' });
-        return;
-      }
-
-      const payload = message as {
-        type?: string;
-        accessToken?: string;
-        state?: string;
-        expiresAt?: string;
-      };
-
-      if (payload.type !== 'FORMSAATHI_AUTH_HANDOFF' || !payload.accessToken || !payload.state) {
-        sendResponse({ ok: false, error: 'INVALID_HANDOFF_PAYLOAD' });
-        return;
-      }
-
-      const config = await getConfig();
-      const senderOrigin = sender.origin ?? '';
-      if (senderOrigin !== config.webAppUrl) {
-        sendResponse({ ok: false, error: 'UNTRUSTED_ORIGIN' });
-        return;
-      }
-
-      const stateValid = await consumePendingAuthState(payload.state);
-      if (!stateValid) {
-        sendResponse({ ok: false, error: 'INVALID_OR_EXPIRED_STATE' });
-        return;
-      }
-
-      const result = await handleVerifyAndStoreToken(
-        payload.accessToken,
-        payload.expiresAt
-      );
-      sendResponse(result);
     })();
 
     return true;
