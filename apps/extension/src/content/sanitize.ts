@@ -8,6 +8,7 @@ export function sanitizeBoundedText(
 ): string | null {
   if (!raw) return null;
   // Strip ASCII control characters (except spaces) and collapse whitespace
+  // eslint-disable-next-line no-control-regex -- control characters must be removed from untrusted page metadata.
   const cleaned = raw
     .replace(/[\u0000-\u001F\u007F]/g, ' ')
     .replace(/\s+/g, ' ')
