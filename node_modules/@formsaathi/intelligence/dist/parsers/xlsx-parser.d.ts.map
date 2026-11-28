@@ -1,1 +1,0 @@
-{"version":3,"file":"xlsx-parser.d.ts","sourceRoot":"","sources":["../../src/parsers/xlsx-parser.ts"],"names":[],"mappings":"AAIA,OAAO,KAAK,EAAE,qBAAqB,EAAqB,MAAM,iBAAiB,CAAC;AA+ChF,MAAM,WAAW,eAAe;IAC9B,SAAS,EAAE,MAAM,CAAC;IAClB,gBAAgB,EAAE,MAAM,CAAC;CAC1B;AAED;;;GAGG;AACH,wBAAsB,eAAe,CACnC,KAAK,EAAE,MAAM,EACb,MAAM,EAAE,eAAe,GACtB,OAAO,CAAC,qBAAqB,CAAC,CAiMhC"}

@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FormSaathi Compatibility Test Portal</title>
+    <style>
+      body {
+        font-family: system-ui, -apple-system, sans-serif;
+        max-width: 820px;
+        margin: 24px auto;
+        padding: 0 16px;
+        color: #162438;
+        background: #f8fafc;
+      }
+      h1 {
+        color: #14498a;
+      }
+      fieldset {
+        background: #fff;
+        border: 1px solid #d7e0ec;
+        border-radius: 8px;
+        padding: 16px;
+        margin-bottom: 16px;
+      }
+      legend {
+        font-weight: 700;
+        padding: 0 6px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 12px;
+      }
+      label {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        font-size: 13px;
+        font-weight: 600;
+      }
+      input,
+      select,
+      textarea {
+        padding: 8px;
+        border: 1px solid #c3cfe0;
+        border-radius: 6px;
+        font-size: 13px;
+      }
+      .inline-group {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+      .inline-group label {
+        flex-direction: row;
+        align-items: center;
+        font-weight: 500;
+      }
+      .log {
+        background: #0f172a;
+        color: #e2e8f0;
+        padding: 12px;
+        border-radius: 8px;
+        font-family: monospace;
+        font-size: 12px;
+        white-space: pre-wrap;
+      }
+      .actions {
+        display: flex;
+        gap: 10px;
+        margin: 12px 0;
+      }
+      button {
+        padding: 8px 14px;
+        border-radius: 6px;
+        border: 1px solid #14498a;
+        background: #14498a;
+        color: #fff;
+        cursor: pointer;
+        font-weight: 600;
+      }
+      button.secondary {
+        background: #fff;
+        color: #14498a;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>FormSaathi Extension Compatibility Test Page</h1>
+    <p>
+      Covers PRD 11.3 &amp; 15.2: native HTML inputs, React-like controlled inputs,
+      selects, dynamic fields, open Shadow DOM, pre-filled fields, address textarea,
+      and strict exclusions (radio, checkbox, password, OTP, CAPTCHA, feedback textarea).
+    </p>
+
+    <form id="portal-form">
+      <fieldset>
+        <legend>Personal Details</legend>
+        <div class="grid">
+          <label for="applicantFirstName">
+            Applicant Given Name
+            <input
+              id="applicantFirstName"
+              name="applicant_fname"
+              type="text"
+              autocomplete="given-name"
+              placeholder="Enter given name"
+              required
+            />
+          </label>
+
+          <label for="applicantLastName">
+            Last Name
+            <input
+              id="applicantLastName"
+              name="last_name"
+              type="text"
+              autocomplete="family-name"
+              placeholder="Enter last name"
+            />
+          </label>
+
+          <label for="nameAsPerCert">
+            Name as per certificate
+            <input
+              id="nameAsPerCert"
+              name="certificate_holder_name"
+              type="text"
+              placeholder="Ambiguous scope -> REVIEW"
+            />
+          </label>
+
+          <label for="dob">
+            Date of Birth
+            <input id="dob" name="date_of_birth" type="date" />
+          </label>
+
+          <label for="email">
+            Email Address
+            <input id="email" name="email" type="email" autocomplete="email" />
+          </label>
+
+          <label for="phone">
+            Mobile Number
+            <input id="phone" name="phone" type="tel" autocomplete="tel" />
+          </label>
+
+          <label for="prefilledField">
+            Already Filled City (Must Stay Untouched)
+            <input
+              id="prefilledField"
+              name="city"
+              type="text"
+              value="Mumbai"
+            />
+          </label>
+
+          <label for="bloodGroup">
+            Blood Group (No Profile Match -> SKIPPED)
+            <input id="bloodGroup" name="blood_group" type="text" />
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Address &amp; Dropdowns</legend>
+        <div class="grid">
+          <label for="residentialAddress">
+            Residential Address
+            <textarea
+              id="residentialAddress"
+              name="residential_address"
+              rows="2"
+              placeholder="House no, street, sector"
+            ></textarea>
+          </label>
+
+          <label for="stateSelect">
+            State (Matching Select)
+            <select id="stateSelect" name="state">
+              <option value="">-- Select State --</option>
+              <option value="Delhi">Delhi</option>
+              <option value="Maharashtra">Maharashtra</option>
+              <option value="Rajasthan">Rajasthan</option>
+            </select>
+          </label>
+
+          <label for="districtSelect">
+            District (Unmatched Select -> OPTION_NOT_MATCHED)
+            <select id="districtSelect" name="district">
+              <option value="">-- Select District --</option>
+              <option value="Pune">Pune</option>
+              <option value="Nagpur">Nagpur</option>
+            </select>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>React-like Controlled Input Simulator</legend>
+        <div class="grid">
+          <label for="reactControlledFather">
+            Father's Name (Controlled Input)
+            <input
+              id="reactControlledFather"
+              name="father_name"
+              type="text"
+              placeholder="Verifies native setter + input/change events"
+            />
+          </label>
+        </div>
+        <div id="react-status" style="margin-top: 8px; font-size: 12px; color: #52637a">
+          Controlled state: "" | input events: 0 | change events: 0
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Open Shadow DOM Field</legend>
+        <div id="shadow-host"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Dynamic Fields &amp; SPA Route Simulation</legend>
+        <div class="actions">
+          <button type="button" class="secondary" id="add-dynamic-btn">
+            Add Dynamic Postal Code Field
+          </button>
+          <button type="button" class="secondary" id="spa-route-btn">
+            Simulate SPA Hash Route Change
+          </button>
+        </div>
+        <div id="dynamic-container" class="grid"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Excluded Controls (Must NEVER Be Detected, Sent, or Filled)</legend>
+        <div class="grid">
+          <label>
+            Portal Password
+            <input type="password" name="portal_password" />
+          </label>
+
+          <label>
+            SMS OTP Code
+            <input type="text" name="otp_code" autocomplete="one-time-code" />
+          </label>
+
+          <label>
+            CAPTCHA Answer
+            <input type="text" name="captcha_input" />
+          </label>
+
+          <label>
+            Card CVV
+            <input type="text" name="card_cvv" autocomplete="cc-csc" />
+          </label>
+
+          <label>
+            Feedback / Comments (Must Be Excluded)
+            <textarea name="feedback_comments" rows="2"></textarea>
+          </label>
+
+          <label>
+            Disabled Reference Input
+            <input type="text" name="first_name" disabled />
+          </label>
+        </div>
+
+        <div class="inline-group" style="margin-top: 10px">
+          <label><input type="radio" name="category" value="gen" /> General</label>
+          <label><input type="radio" name="category" value="other" /> Other</label>
+          <label><input type="checkbox" name="declaration" value="yes" /> Accept declaration</label>
+        </div>
+      </fieldset>
+
+      <div class="actions">
+        <button type="submit">Manual User Submit (Extension Must Never Trigger)</button>
+      </div>
+    </form>
+
+    <div class="log" id="event-log">Event log ready.</div>
+
+    <script>
+      const logEl = document.getElementById('event-log');
+      function log(msg) {
+        logEl.textContent += '\n' + new Date().toISOString() + ' — ' + msg;
+      }
+
+      // React-like controlled input simulation
+      const controlledInput = document.getElementById('reactControlledFather');
+      const reactStatus = document.getElementById('react-status');
+      let controlledState = '';
+      let inputEvents = 0;
+      let changeEvents = 0;
+
+      controlledInput.addEventListener('input', (e) => {
+        inputEvents += 1;
+        controlledState = e.target.value;
+        // Re-render like React controlled input
+        controlledInput.value = controlledState;
+        reactStatus.textContent =
+          'Controlled state: "' +
+          controlledState +
+          '" | input events: ' +
+          inputEvents +
+          ' | change events: ' +
+          changeEvents;
+        log('Controlled input event fired: ' + controlledState);
+      });
+
+      controlledInput.addEventListener('change', () => {
+        changeEvents += 1;
+        reactStatus.textContent =
+          'Controlled state: "' +
+          controlledState +
+          '" | input events: ' +
+          inputEvents +
+          ' | change events: ' +
+          changeEvents;
+        log('Controlled change event fired');
+      });
+
+      // Open Shadow DOM input
+      const shadowHost = document.getElementById('shadow-host');
+      const shadow = shadowHost.attachShadow({ mode: 'open' });
+      shadow.innerHTML = `
+        <label style="display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;">
+          Country (Inside Open Shadow DOM)
+          <input name="country" type="text" placeholder="Shadow DOM input" style="padding:8px;border:1px solid #c3cfe0;border-radius:6px;" />
+        </label>
+      `;
+
+      // Dynamic field addition
+      document.getElementById('add-dynamic-btn').addEventListener('click', () => {
+        const container = document.getElementById('dynamic-container');
+        if (document.getElementById('dynamicPostal')) return;
+        const label = document.createElement('label');
+        label.setAttribute('for', 'dynamicPostal');
+        label.textContent = 'Postal Code (Dynamically Added)';
+        const input = document.createElement('input');
+        input.id = 'dynamicPostal';
+        input.name = 'postal_code';
+        input.type = 'text';
+        label.appendChild(input);
+        container.appendChild(label);
+        log('Added dynamic postal_code field');
+      });
+
+      document.getElementById('spa-route-btn').addEventListener('click', () => {
+        window.location.hash = '#/step-' + Math.floor(Math.random() * 1000);
+        log('Simulated SPA hash route change: ' + window.location.hash);
+      });
+
+      document.getElementById('portal-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        log('WARNING/SUBMIT: Form submit event triggered!');
+      });
+    </script>
+  </body>
+</html>
