@@ -72,6 +72,15 @@ def map_form_fields(
         page=payload.page.model_dump(),
         fields=[field.model_dump() for field in payload.fields],
     )
+    # The browser extension's fill instructions are string-based. Normalize safe
+    # scalar profile values here so both Python and TypeScript providers return
+    # the same public API shape.
+    if isinstance(result, dict) and isinstance(result.get("mappings"), list):
+        for mapping in result["mappings"]:
+            if not isinstance(mapping, dict) or mapping.get("value") is None:
+                continue
+            value = mapping["value"]
+            mapping["value"] = str(value).lower() if isinstance(value, bool) else str(value)
     record_audit_event(
         db,
         user_id=current_user.id,

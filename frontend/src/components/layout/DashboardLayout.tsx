@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from "react";
-import { Outlet, Navigate, Link } from "react-router-dom";
+import { Outlet, Navigate, Link, useLocation } from "react-router-dom";
 import { Menu, ShieldCheck } from "lucide-react";
 import { Sidebar } from "./Sidebar";
 import { useAuth } from "@/hooks/useAuth";
@@ -8,6 +8,7 @@ import type { MeSummary } from "@/types";
 
 export function DashboardLayout() {
   const { user, isLoading } = useAuth();
+  const location = useLocation();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [summary, setSummary] = useState<MeSummary | null>(null);
 
@@ -35,7 +36,8 @@ export function DashboardLayout() {
   }
 
   if (!user) {
-    return <Navigate to="/login" replace />;
+    const returnTo = location.pathname + location.search;
+    return <Navigate to={`/login?redirect=${encodeURIComponent(returnTo)}`} replace />;
   }
 
   return (

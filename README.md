@@ -75,7 +75,9 @@ The web app runs at `http://localhost:5173`. Set `VITE_API_BASE_URL=http://local
 
 ### 4. Start the TypeScript intelligence service
 
-Configure the same random value as `INTELLIGENCE_INTERNAL_TOKEN` in both the Node process environment and `backend/.env`. Configure `GEMINI_API_KEY` only in the Node/server environment when Gemini is enabled.
+Copy the root environment template to `.env` and set a random `INTELLIGENCE_INTERNAL_TOKEN` there. Put the same token in `backend/.env`. Configure `GEMINI_API_KEY` only in the root server environment when Gemini is enabled.
+
+Windows: `copy .env.example .env`. macOS/Linux: `cp .env.example .env`.
 
 From the repository root:
 

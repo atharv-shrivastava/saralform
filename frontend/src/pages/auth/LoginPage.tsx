@@ -42,7 +42,12 @@ export function LoginPage() {
       });
       const authData = unwrapData<AuthResponse>(response.data);
       login(authData.access_token, authData.user);
-      navigate("/dashboard");
+      const requestedPath = new URLSearchParams(window.location.search).get("redirect");
+      const safePath =
+        requestedPath && requestedPath.startsWith("/") && !requestedPath.startsWith("//")
+          ? requestedPath
+          : "/dashboard";
+      navigate(safePath);
     } catch (err) {
       const parsed = extractApiError(err, "Authentication failed. Please check your credentials.");
       setErrorMessage(parsed.message);
