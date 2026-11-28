@@ -268,7 +268,7 @@ export const PopupApp: React.FC = () => {
       instructions.push({
         candidateId: item.candidateId,
         value: item.value,
-        expectedInputType: candidate.inputType,
+        expectedInputType: candidate.inputType as FillInstruction['expectedInputType'],
         allowOverwrite: false,
       });
     }
