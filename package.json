@@ -17,7 +17,7 @@
     "build:extension": "npm run build --workspace=@formsaathi/extension",
     "build:web": "npm run build --workspace=saralform-frontend",
     "build": "npm run build:contracts && npm run build:intelligence && npm run build:api && npm run build:extension && npm run build:web",
-    "typecheck": "npm run typecheck --workspace=@formsaathi/contracts && npm run typecheck --workspace=@formsaathi/intelligence && npm run typecheck --workspace=@formsaathi/api-intelligence && npm run typecheck --workspace=@formsaathi/extension && npm run build:web",
+    "typecheck": "npm run build:contracts && npm run build:intelligence && npm run typecheck --workspace=@formsaathi/contracts && npm run typecheck --workspace=@formsaathi/intelligence && npm run typecheck --workspace=@formsaathi/api-intelligence && npm run typecheck --workspace=@formsaathi/extension && npm run build:web",
     "lint": "npm run lint --workspace=@formsaathi/contracts && npm run lint --workspace=@formsaathi/intelligence && npm run lint --workspace=@formsaathi/api-intelligence && npm run lint --workspace=@formsaathi/extension",
     "test:node": "vitest run",
     "test:extension": "npm run test --workspace=@formsaathi/extension",
