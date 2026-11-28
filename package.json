@@ -1,0 +1,28 @@
+{
+  "name": "formsaathi",
+  "version": "1.0.0",
+  "private": true,
+  "description": "FormSaathi Part 2 of 3: Document Intelligence & AI Mapping (Workstream 2 + frozen contracts)",
+  "workspaces": [
+    "packages/contracts",
+    "services/intelligence",
+    "apps/api"
+  ],
+  "scripts": {
+    "typecheck": "npm run build --workspace=@formsaathi/contracts && npm run build --workspace=@formsaathi/intelligence && npm run typecheck --workspace=@formsaathi/contracts && npm run typecheck --workspace=@formsaathi/intelligence && npm run typecheck --workspace=@formsaathi/api-intelligence",
+    "lint": "npm run lint --workspace=@formsaathi/contracts && npm run lint --workspace=@formsaathi/intelligence && npm run lint --workspace=@formsaathi/api-intelligence",
+    "test": "vitest run",
+    "build": "npm run build --workspace=@formsaathi/contracts && npm run build --workspace=@formsaathi/intelligence && npm run build --workspace=@formsaathi/api-intelligence"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.10.0",
+    "@types/supertest": "^6.0.2",
+    "eslint": "^9.16.0",
+    "pdf-lib": "^1.17.1",
+    "supertest": "^7.0.0",
+    "typescript": "^5.7.2",
+    "typescript-eslint": "^8.18.0",
+    "vitest": "^3.0.0"
+  }
+}

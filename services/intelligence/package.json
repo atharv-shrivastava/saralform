@@ -1,0 +1,27 @@
+{
+  "name": "@formsaathi/intelligence",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint src"
+  },
+  "dependencies": {
+    "@formsaathi/contracts": "*",
+    "@google/genai": "^3.5.0",
+    "fast-xml-parser": "^5.12.1",
+    "jszip": "^3.10.1",
+    "pdfjs-dist": "^4.10.38",
+    "zod": "^4.6.7"
+  }
+}
